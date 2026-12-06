@@ -8,6 +8,7 @@ permissions:
   contents: read
   pages: write
   id-token: write
+  actions: write
 concurrency:
   group: pages
   cancel-in-progress: false
@@ -40,3 +41,12 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+  garder-actif:
+    # GitHub coupe les workflows programmés d'un dépôt public après 60 jours sans activité :
+    # on les réactive à chaque passage (appel sans effet si le workflow est déjà actif).
+    runs-on: ubuntu-latest
+    steps:
+      - name: Réactiver le workflow programmé
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/meteo.yml/enable"
