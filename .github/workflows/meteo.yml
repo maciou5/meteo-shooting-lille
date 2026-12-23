@@ -29,6 +29,7 @@ jobs:
           done
           test -s site/index.html
           python enveloppe.py site/index.html
+          cp pwa/manifest.webmanifest pwa/sw.js pwa/*.png site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
